@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Return Report for Dad</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent-blue: #3b82f6;
+            --accent-bg: #eff6ff;
+            --success: #10b981;
+            --success-bg: #ecfdf5;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            max-width: 440px;
+            width: 100%;
+            border: 1px solid var(--border);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 0 0 8px 0;
+            color: var(--text-main);
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .metrics-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .metric-tile {
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            padding: 16px;
+            border-radius: 12px;
+            transition: transform 0.2s ease;
+        }
+
+        .metric-tile:hover {
+            transform: translateY(-2px);
+        }
+
+        .metric-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+
+        .metric-value {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        .btn {
+            background: var(--text-main);
+            color: #ffffff;
+            border: none;
+            padding: 14px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: #1e293b;
+            transform: scale(1.01);
+        }
+
+        .btn:active {
+            transform: scale(0.99);
+        }
+
+        #message-container {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #message-container.visible {
+            max-height: 200px;
+            opacity: 1;
+            margin-top: 24px;
+        }
+
+        .success-box {
+            background: var(--success-bg);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .roi-stat {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--success);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .thank-you {
+            font-size: 14px;
+            color: #065f46;
+            line-height: 1.5;
+            margin: 0;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <header>
+        <div class="subtitle">Investment Audit</div>
+        <h1>Project: Return on Investment</h1>
+    </header>
+
+    <div class="metrics-stack">
+        <div class="metric-tile">
+            <div class="metric-label">Primary Investor</div>
+            <div class="metric-value">Dad (The Funding Source)</div>
+        </div>
+
+        <div class="metric-tile">
+            <div class="metric-label">Asset Status</div>
+            <div class="metric-value">Classes completed. Skills successfully unlocked.</div>
+        </div>
+
+        <div class="metric-tile">
+            <div class="metric-label">Current Deployment</div>
+            <div class="metric-value">This clean, modern interface designed and coded from scratch.</div>
+        </div>
+    </div>
+
+    <button class="btn" onclick="revealROI()">
+        Calculate Financial Return
+    </button>
+    
+    <div id="message-container">
+        <div class="success-box">
+            <span class="roi-stat">ROI: 1,000,000%</span>
+            <p class="thank-you">
+                Thank you for believing in me and investing in my education, Dad. Your support built this! ❤️
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function revealROI() {
+        const container = document.getElementById('message-container');
+        container.classList.add('visible');
+        
+        // Optional: Smoothly scroll to the message on mobile devices
+        setTimeout(() => {
+            container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 200);
+    }
+</script>
+
+</body>
+</html>
